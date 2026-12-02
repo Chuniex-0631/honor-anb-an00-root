@@ -1,0 +1,72 @@
+git : warning: in the working copy of 'old/app/java/com/anb/root/DeviceProfile.java', LF will be replaced by CRLF the n
+ext time Git touches it
+所在位置 行:4 字符: 1
++ git diff --no-index --src-prefix=a/ --dst-prefix=b/ old new 2>&1 | Ou ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'new/app/java/com/anb/root/DeviceProfile.java', LF will be replaced by CRLF the next ti
+me Git touches it
+warning: in the working copy of 'old/build.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'new/build.ps1', LF will be replaced by CRLF the next time Git touches it
+diff --git a/app/java/com/anb/root/DeviceProfile.java b/app/java/com/anb/root/DeviceProfile.java
+index c7c5c8d..5706b82 100644
+--- a/app/java/com/anb/root/DeviceProfile.java
++++ b/app/java/com/anb/root/DeviceProfile.java
+@@ -6,14 +6,27 @@ public final class DeviceProfile {
+     public static final String DISPLAY="ANB-AN00 9.0.0.230(CHNC00E230R2P5)";
+     public static final String KERNEL="5.10.236-android12-9-gd671cf8c2b02";
+     public static final int SDK=35;
++    /**
++     * Issue #6 test build only: additional full-firmware strings accepted verbatim, never as a
++     * release profile. Model, SDK and kernel still have to match exactly.
++     */
++    private static final String[] TEST_DISPLAYS={
++            "ANB-AN00 9.0.0.230(CHNC00E230R2P5FE55)",
++            "ANB-AN00 9.0.0.230(CHNC00E230R4P5)",
++            "ANB-AN00 9.0.0.230(CHNC00E230R4P5FE55)"};
+     private DeviceProfile() { }
++    private static boolean displayAccepted(String display) {
++        if(DISPLAY.equals(display))return true;
++        for(String candidate:TEST_DISPLAYS)if(candidate.equals(display))return true;
++        return false;
++    }
+     public static boolean supports(String model,int sdk,String display,String kernel) {
+-        return MODEL.equals(model)&&sdk==SDK&&DISPLAY.equals(display)&&KERNEL.equals(kernel);
++        return MODEL.equals(model)&&sdk==SDK&&displayAccepted(display)&&KERNEL.equals(kernel);
+     }
+     public static boolean supportsProbe(String output) {
+         if(output==null)return false;
+         String[] fields=output.replace("\r","").trim().split("\n",-1);
+         return fields.length==4&&MODEL.equals(fields[0])&&"35".equals(fields[1])
+-                &&DISPLAY.equals(fields[2])&&KERNEL.equals(fields[3]);
++                &&displayAccepted(fields[2])&&KERNEL.equals(fields[3]);
+     }
+ }
+diff --git a/build.ps1 b/build.ps1
+index 39f5a17..44449f0 100644
+--- a/build.ps1
++++ b/build.ps1
+@@ -2,7 +2,9 @@ param(
+     [string]$SdkRoot = $env:ANDROID_SDK_ROOT,
+     [string]$BuildToolsVersion = '35.0.0',
+     [string]$BuildToolsPath,
+-    [string]$AndroidJar
++    [string]$AndroidJar,
++    [string]$VersionName,
++    [int]$VersionCode = 0
+ )
+ $ErrorActionPreference = 'Stop'
+ $root = $PSScriptRoot
+@@ -25,6 +27,8 @@ $jars = @('api.jar','provider.jar','aidl.jar','shared.jar','annotation.jar') | F
+ $classpath = (@($AndroidJar) + $jars) -join [IO.Path]::PathSeparator
+ $release = Get-Content -LiteralPath (Join-Path $root 'release/current.json') -Raw | ConvertFrom-Json
+ $release = Get-Content -LiteralPath (Join-Path $root $release.metadata) -Raw | ConvertFrom-Json
++if ($VersionName) { $release.version = $VersionName }
++if ($VersionCode -gt 0) { $release.version_code = $VersionCode }
+ & (Join-Path $BuildToolsPath 'aapt2.exe') compile --dir (Join-Path $app 'res') -o (Join-Path $out 'res.zip')
+ if ($LASTEXITCODE -ne 0) { throw 'Resource compile failed.' }
+ & (Join-Path $BuildToolsPath 'aapt2.exe') link -o (Join-Path $out 'base.apk') -I $AndroidJar `
+
+
