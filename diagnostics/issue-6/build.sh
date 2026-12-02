@@ -14,7 +14,7 @@ mkdir -p "$work/test" "$work/classes" "$work/dex"
 
 javac -encoding UTF-8 -d "$work/test" "$project/src/VersionReport.java" "$project/test/VersionReportTest.java"
 java -cp "$work/test" com.chuniex.anb.issue6.versioncheck.VersionReportTest
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform" \
+javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$tools/core-lambda-stubs.jar:$platform" \
     -d "$work/classes" "$project/src/"*.java
 jar cf "$work/checker.jar" -C "$work/classes" .
 "$tools/d8" --min-api 30 --lib "$platform" --output "$work/dex" "$work/checker.jar"

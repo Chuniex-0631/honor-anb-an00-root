@@ -1,5 +1,7 @@
 # ANB 版本核对 · Issue #6
 
+[下载只读测试 APK](download/ANB-Issue6-VersionCheck-0.1.apk?raw=1) · [APK 的 SHA-256](download/SHA256SUMS.txt)
+
 在手机上打开「ANB 版本核对 #6」即可查看结果。此工具独立安装，使用专用测试签名。安装可保留 ANB Root 2.4.0，无需启用调试或安装 Shizuku、KernelSU。
 
 四项都与下表逐字匹配时，工具显示「已匹配 #6 测试固件」。如有差异，可在手机上查看每项的实测值与预期值。
