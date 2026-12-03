@@ -20,3 +20,7 @@
 ## 构建与核验
 
 在有 JDK 17、Android SDK platform 35 和 build-tools 35.0.0 的 Linux 环境中运行 `bash diagnostics/issue-6/build.sh`。脚本先检查匹配规则，再构建独立 APK，验证签名、包内容和权限，输出 SHA-256。每次本地重建使用新的临时测试证书。
+
+## v0.2 构建核对
+
+[ANB 构建核对 #6 v0.2](buildcheck-0.2/README.md) 在 v0.1 的四项之外增加 vbmeta 摘要等构建标识，用于判断 R4P5 与 R2P5 是否为同一份受校验镜像。
