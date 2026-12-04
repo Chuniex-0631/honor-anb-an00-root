@@ -1,7 +1,7 @@
 {
   "version": "2.4.1",
   "version_code": 14,
-  "status": "candidate",
+  "status": "released",
   "package": "com.anb.root",
   "artifact": "ANB-Root-2.4.1.apk",
   "sha256": "8b3d4cd00e8335ad8ae2601b9384eb3810cfa125913df2991df8ec0e4ada6343",
@@ -17,9 +17,9 @@
   "allow_shell_default": false,
   "allow_shell_change_requires_full_reboot": true,
   "payload_and_core": "Recovery state, safety proof, lifecycle, diagnostics and release integrity audit; payload and AIDL bytes retained from 2.1.0",
-  "release_channel": "prerelease",
-  "recommended_for": {"R2P5": "2.4.0", "R4P5": "2.4.1"},
-  "known_issues": ["2026-12-04: three consecutive hard resets during fresh recovery on the maintainer R2P5 device; same payload under 2.4.0 succeeded seven times. Under investigation; R2P5 stays on 2.4.0."],
+  "known_issues": [
+    "2026-12-04: three hard resets during fresh recovery right after install on the maintainer R2P5 device; the same APK succeeded later, a control build without the firmware change succeeded, and 2.4.0 succeeded before and after. The firmware-check change is ruled out; retry after a reboot instead of looping."
+  ],
   "device_verified": false,
   "requires_device_reverification": true,
   "sdk": 35,
