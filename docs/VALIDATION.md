@@ -8,6 +8,24 @@ App自身对现有模块取得UID 0，保护读回为ANB_PROTECTION=1，Enforcin
 
 2.3.5及以前须按[使用指南](USER_GUIDE.md)迁移至新签名。
 
+## R4P5
+
+2026-12-03，Athena0000000 在一台荣耀 80 Pro 直屏版（ANB-AN00，Android 15，SDK 35）上验证了测试版 `2.4.0-i6t1`。记录页显示「恢复成功、Root 已验证」，终端返回 `uid=0(root)`，上下文为 `u:r:ksu:s0`。SELinux 为 `Enforcing`，当时加载了 0 个模块。[实机结果](https://github.com/Chuniex-0631/honor-anb-an00-root/issues/6#issuecomment-7376362786)
+
+同一台设备的应用读数以 `CHNC00E230R4P5` 结尾，「关于手机」显示 `CHNC00E230R4P5FE55`。测试者未能查看独立的 LightUpdate 版本号。[两处版本读数](https://github.com/Chuniex-0631/honor-anb-an00-root/issues/6#issuecomment-7371724215) · [只读构建摘要](https://github.com/Chuniex-0631/honor-anb-an00-root/issues/6#issuecomment-7376190418)
+
+| 两台设备一致的构建信息 | R2P5 与 R4P5 的公开读数 |
+|---|---|
+| 内核版本串 | `5.10.236-android12-9-gd671cf8c2b02` |
+| vbmeta 摘要 | `646355d690f9568751d3058f4f07b3237f9ec4b4237e66a082ec920edf0d29c6` |
+| 系统指纹 | `HONOR/ANB-AN00/HNANB:15/HONORANB-AN00/9DLDLD230CHNC00E230:user/release-keys` |
+| 增量版本 | `9DLDLD230CHNC00E230` |
+| 系统 / vendor 安全补丁 | 均为 `2026-08-01` |
+| 系统编译时间（UTC） | `2026-08-11 03:20:55` |
+| 启动校验 / 锁定状态 | `green` / `1` |
+
+维护者另记录了 **R2P5 `boot_a` 分区**的 SHA-256 `9ee8cf1175b6f5a050d0ff1d2b816799e13db115bb8215dd4893c91339f5a35b`。本次没有 R4P5 `boot.img` 可作直接比对。实测覆盖测试者报告的这次开机，尚无完整重启后再次恢复或加载模块后的结果。[维护者的 R2P5 对照](https://github.com/Chuniex-0631/honor-anb-an00-root/issues/6#issuecomment-7373351094) · [测试者的 R4P5 结果](https://github.com/Chuniex-0631/honor-anb-an00-root/issues/6#issuecomment-7376362786)
+
 ## 2.3.5（2026-11-02，历史）
 
 2.3.5 修正左右贯通的列表按压反馈，保留原配色；恢复链沿用 2.3.4。实机 UI 检查覆盖五种显示配置，1,467 项 Activity 断言通过；9 组 JVM／替身测试、完整构建和原签名分别检查。详见 [按压反馈修复](AUDIT_2.3.5.md)。

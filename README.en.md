@@ -51,7 +51,7 @@ Full-width row feedback; accurate checking, manager-refresh and recovery states;
 
 ## Supported target
 
-| Requirement | Supported configuration |
+| Requirement | 2.4.0 release |
 |---|---|
 | Device | **HONOR 80 Pro Flat / ANB-AN00 (HNANB)** |
 | System | Android 15 · MagicOS **9.0.0.230** |
@@ -61,6 +61,8 @@ Full-width row feedback; accurate checking, manager-refresh and recovery states;
 | KernelSU | Manager **v3.3.0** and the bundled Honor-specific LKM |
 
 Model, SDK, full firmware and kernel must all match. A shared SoC or similar version number does not establish compatibility. [Full requirements →](docs/COMPATIBILITY.md)
+
+A community tester confirmed temporary root with test build `2.4.0-i6t1` on one ANB-AN00 reporting `R4P5` to apps and `R4P5FE55` in Settings. The published 2.4.0 release rejects this firmware during its device check. [R4P5 compatibility record](docs/COMPATIBILITY.md#r4p5)
 
 ## Get started
 

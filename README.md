@@ -56,7 +56,7 @@ App 通过 **Shizuku UserService** 获取 shell 环境，不内置固定 5555 AD
 
 ## 支持范围
 
-| 项目 | 当前支持 |
+| 项目 | 2.4.0 正式版 |
 |---|---|
 | 手机 | **荣耀 80 Pro 直屏版 / HONOR 80 Pro Flat · ANB-AN00（HNANB）** |
 | 系统 | Android 15 · MagicOS **9.0.0.230** |
@@ -66,6 +66,8 @@ App 通过 **Shizuku UserService** 获取 shell 环境，不内置固定 5555 AD
 | KernelSU | 管理器 **v3.3.0**，配合内置的荣耀定制 LKM |
 
 机型、SDK、完整固件与内核均需匹配。相同 SoC 或相近版本号不代表兼容；升级系统后需重新确认适配。[查看完整要求 →](docs/COMPATIBILITY.md)
+
+一台系统上报 `R4P5`、设置中显示 `R4P5FE55` 的 ANB-AN00 已在 `2.4.0-i6t1` 测试版取得临时 Root。正式版 2.4.0 在这台手机上会显示「当前版本不受支持」。[R4P5 兼容记录](docs/COMPATIBILITY.md#r4p5)
 
 ## 五步开始
 
