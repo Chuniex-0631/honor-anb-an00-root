@@ -8,13 +8,15 @@
 
 [![Release](https://img.shields.io/github/v/release/Chuniex-0631/honor-anb-an00-root?style=flat-square&color=087f67)](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/latest) [![Android 15](https://img.shields.io/badge/Android-15-087f67?style=flat-square)](docs/COMPATIBILITY.md) [![CI](https://github.com/Chuniex-0631/honor-anb-an00-root/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Chuniex-0631/honor-anb-an00-root/actions/workflows/ci.yml) [![Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-087f67?style=flat-square)](LICENSE)
 
-**[Download 2.4.1 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.1/ANB-Root-2.4.1.apk)** · [Release notes](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.1) · [Documentation](docs/README.md) · [简体中文](README.md)
+**[Download 2.4.0 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.0/ANB-Root-2.4.0.apk)** · [Release notes](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.0) · R4P5 devices: [2.4.1 (pre-release)](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.1) · [Documentation](docs/README.md) · [简体中文](README.md)
 
 </div>
 
 Start Shizuku through wireless debugging, grant ANB Root permission, and let the app run the adapted GhostLock recovery flow and load the device-specific KernelSU module. **The established recovery workflow runs on the phone without a computer.**
 
 > **Check compatibility first.** Only the exact ANB-AN00 firmware and kernel below are supported. The ANP-AN00 curved variant is excluded. A full reboot clears temporary root: restart Shizuku, then restore through the app. This project does not unlock the bootloader.
+
+> **2.4.1 is on hold.** On the maintainer's R2P5 device the 2.4.1 build hard-reset three times in a row during recovery (writes in the `rscan_skip` / `rscan_verify` family), while the same payload under 2.4.0 succeeded seven times on the same device. Until the cause is known, **R2P5 devices should stay on 2.4.0**; R4P5 devices can only use 2.4.1 and should weigh the risk. See the [validation record](docs/VALIDATION.md#241-恢复中断事件).
 
 > **2.4.1 uses a new release signing certificate.** Versions 2.4.0 and earlier must be uninstalled before installing 2.4.1. Export diagnostics first. If root is active or recovery was attempted during the current boot, fully reboot before uninstalling the old app and setting up the new one. Do not clear app data or uninstall during recovery. Reconfigure ANB Root options and grant Shizuku/KernelSU access again; Shizuku and KernelSU themselves do not need to be uninstalled. Later releases using the 2.4.1 certificate can be installed as upgrades. See the [migration guide](docs/USER_GUIDE.md#从旧版迁移到-241). New certificate SHA-256: `7f2b530f430f9c17e6d287b1945e48b1b0920695e1dd4033c251818bbe80ba04`.
 
@@ -51,11 +53,11 @@ Full-width row feedback; accurate checking, manager-refresh and recovery states;
 
 ## Supported target
 
-| Requirement | 2.4.1 release |
+| Requirement | 2.4.0 / 2.4.1 (pre-release) |
 |---|---|
 | Device | **HONOR 80 Pro Flat / ANB-AN00 (HNANB)** |
 | System | Android 15 · MagicOS **9.0.0.230** |
-| Full firmware | `ANB-AN00 9.0.0.230(CHNC00E230R2P5)`, `…(CHNC00E230R2P5FE55)`, `…(CHNC00E230R4P5)`, `…(CHNC00E230R4P5FE55)` |
+| Full firmware | 2.4.0: `ANB-AN00 9.0.0.230(CHNC00E230R2P5)`, `…(CHNC00E230R2P5FE55)`<br>2.4.1: also `…(CHNC00E230R4P5)`, `…(CHNC00E230R4P5FE55)` |
 | Kernel | `5.10.236-android12-9-gd671cf8c2b02` |
 | Shizuku | Official 13+, started in shell mode through wireless debugging |
 | KernelSU | Manager **v3.3.0** and the bundled Honor-specific LKM |
@@ -66,7 +68,7 @@ Model, SDK, full firmware and kernel must all match. A shared SoC or similar ver
 
 ## Get started
 
-1. Install the [2.4.1 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.1/ANB-Root-2.4.1.apk); versions 2.4.0 and earlier require uninstalling the old app first as described above. Verify it against [SHA256SUMS.txt](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.1/SHA256SUMS.txt).
+1. Install the [2.4.0 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.0/ANB-Root-2.4.0.apk); versions 2.3.5 and earlier require uninstalling the old app first as described above. Verify it against [SHA256SUMS.txt](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.1/SHA256SUMS.txt).
 2. Install official [Shizuku](https://shizuku.rikka.app/download/) and [KernelSU v3.3.0](https://github.com/tiann/KernelSU/releases/tag/v3.3.0).
 3. Pair and start Shizuku through wireless debugging, then grant ANB Root Shizuku access.
 4. Unlock and wait about 90 seconds after boot. Pass the checks, complete initial setup and follow the recovery prompt. A loaded module with a matching current-boot record only needs verification; missing records require a full reboot as instructed.
