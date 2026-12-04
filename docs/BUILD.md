@@ -2,17 +2,17 @@
 
 正式 APK 在 [Releases](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/latest)，以 [发布清单](../release/current.json) 指向的版本文件中的 SHA-256 和证书指纹为准。签名私钥不在仓库。
 
-## 2.4.0 签名迁移
+## 2.4.1 签名迁移
 
-原发布签名文件已无法取得，2.4.0 经维护者确认更换发布签名。新证书 SHA-256：
+2.4.0 的签名私钥已遗失，经维护者确认，2.4.1 更换发布签名。新证书 SHA-256：
 
 ```text
-623049d5e0d4bb3806077181e4865836e925ad79d40b683a7f65c027ca04f3b2
+7f2b530f430f9c17e6d287b1945e48b1b0920695e1dd4033c251818bbe80ba04
 ```
 
-2.3.5 及以前版本不能覆盖升级为 2.4.0，必须按 [使用指南](USER_GUIDE.md#从旧版迁移到-240) 导出诊断、处理当前开机恢复状态、卸载旧版再安装。卸载会清除 App 设置与私有记录；已有 Root 时建议先完整重启，避免原开机锁和已加载模块与新 App 的空记录冲突。Shizuku、KernelSU 无需卸载。后续使用相同新证书的版本可覆盖升级。
+2.4.0 及以前版本不能覆盖升级为 2.4.1，必须按 [使用指南](USER_GUIDE.md#从旧版迁移到-241) 导出诊断、处理当前开机恢复状态、卸载旧版再安装。卸载会清除 App 设置与私有记录；已有 Root 时建议先完整重启，避免原开机锁和已加载模块与新 App 的空记录冲突。Shizuku、KernelSU 无需卸载。后续使用相同新证书的版本可覆盖升级。
 
-签名私钥保留在仓库外，不提交到源码或 CI。验证下载 APK 的证书时使用 Android SDK `apksigner verify --verbose --print-certs ANB-Root-2.4.0.apk`；证书指纹和 APK 文件 SHA-256 是不同校验值，均应与 [发布元数据](../release/current.json) 核对。
+签名私钥保留在仓库外，不提交到源码或 CI。维护者本机保留一份，另需自行做好离线备份；仓库与文档都不记录私钥口令。验证下载 APK 的证书时使用 Android SDK `apksigner verify --verbose --print-certs ANB-Root-2.4.1.apk`；证书指纹和 APK 文件 SHA-256 是不同校验值，均应与 [发布元数据](../release/current.json) 核对。
 
 ## 工具
 

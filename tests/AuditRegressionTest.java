@@ -21,6 +21,12 @@ public final class AuditRegressionTest {
         check(DeviceProfile.supportsProbe(probe),"shell profile");
         check(!DeviceProfile.supportsProbe(probe.replace(DeviceProfile.DISPLAY,"other")),"shell firmware mismatch");
         check(!DeviceProfile.supportsProbe(probe+"unexpected\n"),"unexpected probe output fails closed");
+        for(String display:new String[]{"ANB-AN00 9.0.0.230(CHNC00E230R2P5)","ANB-AN00 9.0.0.230(CHNC00E230R2P5FE55)","ANB-AN00 9.0.0.230(CHNC00E230R4P5)","ANB-AN00 9.0.0.230(CHNC00E230R4P5FE55)"}){
+            check(DeviceProfile.supports(DeviceProfile.MODEL,35,display,DeviceProfile.KERNEL),"supported firmware "+display);
+            check(DeviceProfile.supportsProbe(DeviceProfile.MODEL+"\n35\n"+display+"\n"+DeviceProfile.KERNEL+"\n"),"shell profile "+display);
+        }
+        check(!DeviceProfile.supports(DeviceProfile.MODEL,35,"ANB-AN00 9.0.0.230(CHNC00E230R3P5)",DeviceProfile.KERNEL),"unknown firmware revision blocked");
+        check(!DeviceProfile.supports(DeviceProfile.MODEL,35,"ANB-AN00 9.0.0.230(CHNC00E230R4P6)",DeviceProfile.KERNEL),"unknown patch revision blocked");
 
         for(Readiness.Gate gate:new Readiness.Gate[]{Readiness.Gate.SHIZUKU_START,Readiness.Gate.SHIZUKU_PERMISSION,Readiness.Gate.ENVIRONMENT}){
             for(String phase:new String[]{"SUCCESS","WAIT_AUTH","FAILED"}){
@@ -72,6 +78,6 @@ public final class AuditRegressionTest {
             if(child!=null)child.onExit().get(3,TimeUnit.SECONDS);
             check(!ProcessHandle.of(childPid).map(ProcessHandle::isAlive).orElse(false),"interrupted child cleaned");
         }finally{if(child!=null&&child.isAlive())child.destroyForcibly();Files.deleteIfExists(pid);}
-        System.out.println("PASS: strict firmware, actionable failures, typed security, framed status, boot binding, shared task ownership, interrupted process cleanup");
+        System.out.println("PASS: four supported firmwares, unknown revisions blocked, actionable failures, typed security, framed status, boot binding, shared task ownership, interrupted process cleanup");
     }
 }

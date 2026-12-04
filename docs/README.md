@@ -1,8 +1,8 @@
 # ANB Root 文档导航
 
-当前正式版：**[2.4.0](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.0)**。返回 [项目主页](../README.md) · [English](../README.en.md)。
+当前正式版：**[2.4.1](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.1)**。返回 [项目主页](../README.md) · [English](../README.en.md)。
 
-2.4.0 使用新发布签名，2.3.5 及以前版本须先导出诊断，按 [签名迁移步骤](USER_GUIDE.md#从旧版迁移到-240) 完整重启并卸载重装；Shizuku 与 KernelSU 无需卸载。
+2.4.1 使用新发布签名，2.4.0 及以前版本须先导出诊断，按 [签名迁移步骤](USER_GUIDE.md#从旧版迁移到-241) 完整重启并卸载重装；Shizuku 与 KernelSU 无需卸载。
 
 ## 安装与使用
 

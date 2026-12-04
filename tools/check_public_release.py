@@ -30,7 +30,13 @@ assert release["model"] == "ANB-AN00"
 assert release["transport"] == "Shizuku UserService" and not release["persistent_root"]
 assert release["artifact"] == f"ANB-Root-{version}.apk", "artifact name must carry the version"
 assert not release["allow_shell_default"] and release["allow_shell_change_requires_full_reboot"]
-assert release["sdk"] == 35 and release["firmware_display"] == "ANB-AN00 9.0.0.230(CHNC00E230R2P5)"
+assert release["sdk"] == 35
+displays = release.get("firmware_displays") or [release["firmware_display"]]
+assert "ANB-AN00 9.0.0.230(CHNC00E230R2P5)" in displays, "the original firmware must stay supported"
+assert len(set(displays)) == len(displays), "duplicate firmware entry"
+profile_source = (root / "app/java/com/anb/root/DeviceProfile.java").read_text()
+for display in displays:
+    assert f'"{display}"' in profile_source, f"DeviceProfile does not accept: {display}"
 assert isinstance(release["device_verified"], bool)
 assert release["device_verified"] or release.get("requires_device_reverification") is True
 assert re.fullmatch(r"[0-9a-f]{64}", release["signing_certificate_sha256"])

@@ -8,7 +8,7 @@
 
 [![正式版](https://img.shields.io/github/v/release/Chuniex-0631/honor-anb-an00-root?style=flat-square&color=087f67&label=Release)](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/latest) [![Android 15](https://img.shields.io/badge/Android-15-087f67?style=flat-square)](docs/COMPATIBILITY.md) [![CI](https://github.com/Chuniex-0631/honor-anb-an00-root/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Chuniex-0631/honor-anb-an00-root/actions/workflows/ci.yml) [![Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-087f67?style=flat-square)](LICENSE)
 
-**[下载 2.4.0 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.0/ANB-Root-2.4.0.apk)** · [发布说明](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.0) · [使用指南](docs/USER_GUIDE.md) · [English](README.en.md)
+**[下载 2.4.1 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.1/ANB-Root-2.4.1.apk)** · [发布说明](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/tag/v2.4.1) · [使用指南](docs/USER_GUIDE.md) · [English](README.en.md)
 
 </div>
 
@@ -16,7 +16,7 @@
 
 > **先确认兼容范围。** 仅支持 ANB-AN00 的指定固件与内核，不适用于 ANP-AN00 曲屏版。Root 在完整重启后失效；重启后需要重新启动 Shizuku，再由 App 恢复。本项目不解锁 Bootloader。
 
-> **2.4.0 更换发布签名。** 2.3.5 及以前版本必须先卸载再安装，不能覆盖升级。请先导出诊断；已有 Root 或本次开机已有恢复尝试时，先完整重启，再卸载旧版、安装新版并重新授权。不要在恢复进行中清除数据或卸载。详见 [签名迁移步骤](docs/USER_GUIDE.md#从旧版迁移到-240)。Shizuku 和 KernelSU 无需卸载。
+> **2.4.1 更换发布签名。** 2.4.0 及以前版本必须先卸载再安装，不能覆盖升级。请先导出诊断；已有 Root 或本次开机已有恢复尝试时，先完整重启，再卸载旧版、安装新版并重新授权。不要在恢复进行中清除数据或卸载。详见 [签名迁移步骤](docs/USER_GUIDE.md#从旧版迁移到-241)。Shizuku 和 KernelSU 无需卸载。新证书 SHA-256：`7f2b530f430f9c17e6d287b1945e48b1b0920695e1dd4033c251818bbe80ba04`。
 
 ## 为日常使用整理的恢复流程
 
@@ -56,22 +56,22 @@ App 通过 **Shizuku UserService** 获取 shell 环境，不内置固定 5555 AD
 
 ## 支持范围
 
-| 项目 | 2.4.0 正式版 |
+| 项目 | 2.4.1 正式版 |
 |---|---|
 | 手机 | **荣耀 80 Pro 直屏版 / HONOR 80 Pro Flat · ANB-AN00（HNANB）** |
 | 系统 | Android 15 · MagicOS **9.0.0.230** |
-| 完整固件 | `ANB-AN00 9.0.0.230(CHNC00E230R2P5)` |
+| 完整固件 | `ANB-AN00 9.0.0.230(CHNC00E230R2P5)`、`…(CHNC00E230R2P5FE55)`、`…(CHNC00E230R4P5)`、`…(CHNC00E230R4P5FE55)` |
 | 内核 | `5.10.236-android12-9-gd671cf8c2b02` |
 | Shizuku | 官方 13+，通过无线调试启动的 shell 模式 |
 | KernelSU | 管理器 **v3.3.0**，配合内置的荣耀定制 LKM |
 
 机型、SDK、完整固件与内核均需匹配。相同 SoC 或相近版本号不代表兼容；升级系统后需重新确认适配。[查看完整要求 →](docs/COMPATIBILITY.md)
 
-一台系统上报 `R4P5`、设置中显示 `R4P5FE55` 的 ANB-AN00 已在 `2.4.0-i6t1` 测试版取得临时 Root。正式版 2.4.0 在这台手机上会显示「当前版本不受支持」。[R4P5 兼容记录](docs/COMPATIBILITY.md#r4p5)
+`R4P5` 与 `FE55` 轻更新自 2.4.1 起列入正式支持：一台上报 `R4P5`、设置中显示 `R4P5FE55` 的 ANB-AN00 已在测试版上取得临时 Root，其 vbmeta 摘要、系统指纹与内核版本与本机 R2P5 完全一致。[R4P5 兼容记录](docs/COMPATIBILITY.md#r4p5)
 
 ## 五步开始
 
-1. **下载与安装。** 安装 [2.4.0 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.0/ANB-Root-2.4.0.apk)；2.3.5 及以前版本按迁移步骤卸载重装，可用 [SHA-256 校验文件](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.0/SHA256SUMS.txt) 核对下载。
+1. **下载与安装。** 安装 [2.4.1 APK](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.1/ANB-Root-2.4.1.apk)；2.4.0 及以前版本按迁移步骤卸载重装，可用 [SHA-256 校验文件](https://github.com/Chuniex-0631/honor-anb-an00-root/releases/download/v2.4.1/SHA256SUMS.txt) 核对下载。
 2. **准备依赖。** 安装官方 [Shizuku](https://shizuku.rikka.app/download/) 和 [KernelSU v3.3.0](https://github.com/tiann/KernelSU/releases/tag/v3.3.0)。
 3. **启动并授权。** 在 Shizuku 中通过无线调试完成配对、启动服务，再回到 ANB Root 授予 Shizuku 权限。
 4. **检查并恢复。** 解锁并等待开机约 90 秒；四项检查通过后完成首次准备，按提示恢复。有本次开机匹配记录的已加载模块只需验证；记录缺失时按提示完整重启。
@@ -101,7 +101,7 @@ App 通过 **Shizuku UserService** 获取 shell 环境，不内置固定 5555 AD
 
 ## 验证记录与开源资料
 
-2.4.0 梳理恢复、验证、异常处理与界面状态，修正记录丢失、授权状态变化、任务并发、后台回调和文案问题。原载荷与 AIDL 保持字节；成功判定新增原 loader 的初始化／收尾标记，并实时读回模块签名校验、SELinux、内核保护及后台服务状态。仅模块存在或取得 `uid=0` 不会直接判定完整成功。
+2.4.1 在 2.4.0 的执行核心上只改设备核对：型号、SDK、内核仍逐字匹配，完整固件号扩为 R2P5／R2P5FE55／R4P5／R4P5FE55 四种写法；载荷、AIDL、恢复流程与保护读回未改动。2.4.0 梳理的恢复、验证与界面状态修复全部沿用。
 
 实机结果、自动化检查及保留边界见 [2.4.0 审计与验证](docs/AUDIT_2.4.0.md)。历史版本的实机成功不自动代表新控制逻辑或所有模块组合均已验证；竞态利用与异常断电等场景仍不能保证成功。发布版本与证书以 [当前发布清单](release/current.json) 为准。
 

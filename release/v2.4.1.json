@@ -1,0 +1,51 @@
+{
+  "version": "2.4.1",
+  "version_code": 14,
+  "status": "released",
+  "package": "com.anb.root",
+  "artifact": "ANB-Root-2.4.1.apk",
+  "sha256": "8b3d4cd00e8335ad8ae2601b9384eb3810cfa125913df2991df8ec0e4ada6343",
+  "signing_certificate_sha256": "7f2b530f430f9c17e6d287b1945e48b1b0920695e1dd4033c251818bbe80ba04",
+  "model": "ANB-AN00",
+  "firmware": "9.0.0.230",
+  "kernel": "5.10.236-android12-9-gd671cf8c2b02",
+  "transport": "Shizuku UserService",
+  "persistent_root": false,
+  "bootloader_unlock": false,
+  "minimum_shizuku_api": 13,
+  "recommended_kernelsu_manager": "v3.3.0",
+  "allow_shell_default": false,
+  "allow_shell_change_requires_full_reboot": true,
+  "payload_and_core": "Recovery state, safety proof, lifecycle, diagnostics and release integrity audit; payload and AIDL bytes retained from 2.1.0",
+  "device_verified": false,
+  "requires_device_reverification": true,
+  "sdk": 35,
+  "firmware_display": "ANB-AN00 9.0.0.230(CHNC00E230R2P5)",
+  "firmware_displays": [
+    "ANB-AN00 9.0.0.230(CHNC00E230R2P5)",
+    "ANB-AN00 9.0.0.230(CHNC00E230R2P5FE55)",
+    "ANB-AN00 9.0.0.230(CHNC00E230R4P5)",
+    "ANB-AN00 9.0.0.230(CHNC00E230R4P5FE55)"
+  ],
+  "firmware_change_scope": "Device gate only: the full firmware string now also accepts the R2P5FE55, R4P5 and R4P5FE55 spellings. Model, SDK and kernel still match exactly; payloads, AIDL, recovery flow and protection read-back are unchanged.",
+  "device_validation": {
+    "R4P5": {
+      "build": "2.4.0-i6t1",
+      "date": "2026-12-03",
+      "source": "issue #6 reporter, ANB-AN00 9.0.0.230(CHNC00E230R4P5)",
+      "evidence": "temporary root succeeded: uid=0(root), u:r:ksu:s0, SELinux Enforcing, 0 modules loaded; vbmeta digest, system fingerprint and kernel string equal to the R2P5 reference",
+      "note": "2.4.1 is built from the same execution core and the same gate change; the 2.4.1 binary itself was not installed on a device"
+    },
+    "R2P5": {
+      "build": "2.4.0 / 2.3.x",
+      "date": "2026-11-11",
+      "source": "maintainer device",
+      "evidence": "existing-module verification, uid 0, ANB_PROTECTION=1, Enforcing; LightUpdate 26.11.0.115 (FE55) confirmed working"
+    }
+  },
+  "signing_key_rotation": {
+    "previous_certificate_sha256": "623049d5e0d4bb3806077181e4865836e925ad79d40b683a7f65c027ca04f3b2",
+    "reason": "The 2.4.0 release keystore was lost; the maintainer authorized a new release key",
+    "requires_uninstall_before_install_from_versions": "<=2.4.0"
+  }
+}
